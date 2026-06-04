@@ -1,0 +1,27 @@
+服务器连接
+服务器：dachuang@10.20.26.206 -p 10022
+代码目录：cd /share/home/dachuang/dachuang_project/splatter-image-main
+虚拟环境激活：source ~/ldz/env/bin/activate
+集群命令：sbatch / squeue -u $USER / scancel
+项目目录
+原始项目：splatter-image-main
++TV项目：splatter-image-tv
++Attention项目：splatter-image-attention
+训练脚本
++TV：train_tv_job.sh
++Attention：train_attn_job.sh
+项目进度总结
+✅ 已完成
+Baseline 复现 — 完整训练完成，指标：PSNR 23.69 / SSIM 0.918 / LPIPS 0.092
+改进一：TV 正则化 — train_network.py 已修改，对所有高斯球 scaling 加 L2 惩罚
+改进二：瓶颈层自注意力 — default_config.yaml 已配置 use_bottleneck_attention: true
+当前正在训练：+TV 正则化（作业ID: 49718），2 张卡在 c01 上训练中
+⏳ 待完成
++Attention 训练 — 训练脚本已准备好，等 +TV 跑完后提交
++Both 训练 — 两个改进同时启用，等前两个跑完后提交
+消融实验评估 — 对比四个实验的指标
+小论文 — 数值表 + 可视化对比
+📝 重要提醒
+TV 正则化只改了第一阶段训练，第二阶段 LPIPS 微调（+experiment=lpips_100k）还需要跑
+两个实验各有一个独立项目目录：splatter-image-tv 和 splatter-image-attention
+train_tv_job.sh 和 train_attn_job.sh 脚本都在 /share/home/dachuang/dachuang_project/ 下
